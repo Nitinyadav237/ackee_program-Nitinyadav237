@@ -32,12 +32,12 @@ import {
   type WritableAccount,
   type WritableSignerAccount,
 } from 'gill';
-import { FUNDS_CYCLE_PROGRAM_PROGRAM_ADDRESS } from '../programs/index.ts';
+import { FUNDS_CYCLE_PROGRAM_PROGRAM_ADDRESS } from '../programs';
 import {
   expectAddress,
   getAccountMetaFactory,
   type ResolvedAccount,
-} from '../shared/index.ts';
+} from '../shared';
 
 export const CLAIM_COLLATERAL_DISCRIMINATOR = new Uint8Array([
   55, 78, 194, 172, 196, 18, 230, 252,

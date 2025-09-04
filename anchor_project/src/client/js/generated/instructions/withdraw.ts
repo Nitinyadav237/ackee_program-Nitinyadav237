@@ -32,12 +32,12 @@ import {
   type WritableAccount,
   type WritableSignerAccount,
 } from 'gill';
-import { FUNDS_CYCLE_PROGRAM_PROGRAM_ADDRESS } from '../programs/index.ts';
+import { FUNDS_CYCLE_PROGRAM_PROGRAM_ADDRESS } from '../programs';
 import {
   expectAddress,
   getAccountMetaFactory,
   type ResolvedAccount,
-} from '../shared/index.ts';
+} from '../shared';
 
 export const WITHDRAW_DISCRIMINATOR = new Uint8Array([
   183, 18, 70, 156, 148, 109, 161, 34,

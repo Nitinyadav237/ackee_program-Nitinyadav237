@@ -30,8 +30,8 @@ import {
   type WritableAccount,
   type WritableSignerAccount,
 } from 'gill';
-import { FUNDS_CYCLE_PROGRAM_PROGRAM_ADDRESS } from '../programs/index.ts';
-import { getAccountMetaFactory, type ResolvedAccount } from '../shared/index.ts';
+import { FUNDS_CYCLE_PROGRAM_PROGRAM_ADDRESS } from '../programs';
+import { getAccountMetaFactory, type ResolvedAccount } from '../shared';
 
 export const PUNISH_DISCRIMINATOR = new Uint8Array([
   111, 102, 66, 126, 232, 125, 236, 171,

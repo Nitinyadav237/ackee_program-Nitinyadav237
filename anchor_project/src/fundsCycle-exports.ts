@@ -1,23 +1,81 @@
-// Here we export some useful types and functions for interacting with the Anchor program.
-import { address } from 'gill'
+// Central export file for the FundsCycle Anchor program
+
+import { Account, Address, address, getBase58Decoder, SolanaClient } from 'gill'
 import { SolanaClusterId } from '@wallet-ui/react'
-import { FUNDS_CYCLE_PROGRAM_PROGRAM_ADDRESS } from './client/js/index.ts'
-import TicketregistryIDL from '../target/idl/funds_cycle_program.json' with { type: "json" };
+import { getProgramAccountsDecoded } from './helpers/get-program-accounts-decoded'
 
-// Re-export the generated IDL and type
-export { TicketregistryIDL }
+// Import generated accounts
+import {
+  BeneficiaryAccount,
+  BENEFICIARY_ACCOUNT_DISCRIMINATOR,
+  getBeneficiaryAccountDecoder,
 
-// This is a helper function to get the program ID for the Ticketregistry program depending on the cluster.
-export function getTicketregistryProgramId(cluster: SolanaClusterId) {
+  ConfigAccount,
+  CONFIG_ACCOUNT_DISCRIMINATOR,
+  getConfigAccountDecoder,
+
+  VaultAccount,
+  VAULT_ACCOUNT_DISCRIMINATOR,
+  getVaultAccountDecoder,
+
+  FUNDS_CYCLE_PROGRAM_PROGRAM_ADDRESS,
+} from "./client/js/index"
+
+import FundsCycleIDL from '../target/idl/funds_cycle_program.json'
+
+// ----------------------
+// Types
+// ----------------------
+
+export type Beneficiary = Account<BeneficiaryAccount, string>
+export type Config = Account<ConfigAccount, string>
+export type Vault = Account<VaultAccount, string>
+
+// Re-export the generated IDL
+export { FundsCycleIDL }
+
+// ----------------------
+// Helpers
+// ----------------------
+
+// Program ID per cluster
+export function getFundsCycleProgramId(cluster: SolanaClusterId) {
   switch (cluster) {
     case 'solana:devnet':
     case 'solana:testnet':
-      // This is the program ID for the Ticketregistry program on devnet and testnet.
-      return address('BmFQacFwfih2uHD5w4S8jZYJXSapKdFUW4WtUunt4cbM')
+      return address('BAmKovDnmFfuvXASrEoRa115N3F4QEBCkjUQtRAvkpAj')
     case 'solana:mainnet':
     default:
       return FUNDS_CYCLE_PROGRAM_PROGRAM_ADDRESS
   }
 }
 
-export * from './client/js/index.ts'
+// Fetch Beneficiary accounts
+export function getBeneficiaryAccounts(rpc: SolanaClient['rpc']) {
+  return getProgramAccountsDecoded(rpc, {
+    decoder: getBeneficiaryAccountDecoder(),
+    filter: getBase58Decoder().decode(BENEFICIARY_ACCOUNT_DISCRIMINATOR),
+    programAddress: FUNDS_CYCLE_PROGRAM_PROGRAM_ADDRESS,
+  })
+}
+
+// Fetch Config accounts
+export function getConfigAccounts(rpc: SolanaClient['rpc']) {
+  return getProgramAccountsDecoded(rpc, {
+    decoder: getConfigAccountDecoder(),
+    filter: getBase58Decoder().decode(CONFIG_ACCOUNT_DISCRIMINATOR),
+    programAddress: FUNDS_CYCLE_PROGRAM_PROGRAM_ADDRESS,
+  })
+}
+
+
+export * from './client/js'
+
+// Fetch Vault accounts
+export function getVaultAccounts(rpc: SolanaClient['rpc']) {
+  return getProgramAccountsDecoded(rpc, {
+    decoder: getVaultAccountDecoder(),
+    filter: getBase58Decoder().decode(VAULT_ACCOUNT_DISCRIMINATOR),
+    programAddress: FUNDS_CYCLE_PROGRAM_PROGRAM_ADDRESS,
+  })
+}

@@ -12,7 +12,7 @@ import {
   type SOLANA_ERROR__INSTRUCTION_ERROR__CUSTOM,
   type SolanaError,
 } from 'gill';
-import { FUNDS_CYCLE_PROGRAM_PROGRAM_ADDRESS } from '../programs/index.ts';
+import { FUNDS_CYCLE_PROGRAM_PROGRAM_ADDRESS } from '../programs';
 
 /** MaxBeneficiariesReached: Maximum number of beneficiaries reached */
 export const FUNDS_CYCLE_PROGRAM_ERROR__MAX_BENEFICIARIES_REACHED = 0x1770; // 6000

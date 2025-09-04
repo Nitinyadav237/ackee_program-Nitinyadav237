@@ -1,6 +1,6 @@
 # Project Description
 
-**Deployed Frontend URL:** https://ackee-solana-bootcamp-zets.vercel.app/
+**Deployed Frontend URL:** https://funds-cycle-dapp.vercel.app/
 
 **Solana Program ID:** BAmKovDnmFfuvXASrEoRa115N3F4QEBCkjUQtRAvkpA  
 

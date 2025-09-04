@@ -6,6 +6,6 @@
  * @see https://github.com/codama-idl/codama
  */
 
-export * from './beneficiaryAccount.ts';
-export * from './configAccount.ts';
-export * from './vaultAccount.ts';
+export * from './beneficiaryAccount';
+export * from './configAccount';
+export * from './vaultAccount';

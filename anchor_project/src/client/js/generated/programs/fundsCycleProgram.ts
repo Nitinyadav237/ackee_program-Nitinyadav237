@@ -23,7 +23,7 @@ import {
   type ParsedInitializeInstruction,
   type ParsedPunishInstruction,
   type ParsedWithdrawInstruction,
-} from '../instructions/index.ts';
+} from '../instructions';
 
 export const FUNDS_CYCLE_PROGRAM_PROGRAM_ADDRESS =
   'BAmKovDnmFfuvXASrEoRa115N3F4QEBCkjUQtRAvkpAj' as Address<'BAmKovDnmFfuvXASrEoRa115N3F4QEBCkjUQtRAvkpAj'>;

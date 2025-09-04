@@ -6,12 +6,12 @@
  * @see https://github.com/codama-idl/codama
  */
 
-export * from './addBeneficiary.ts';
-export * from './claimCollateral.ts';
-export * from './depositCollateral.ts';
-export * from './depositMonthly.ts';
-export * from './enableClaiming.ts';
-export * from './exit.ts';
-export * from './initialize.ts';
-export * from './punish.ts';
-export * from './withdraw.ts';
+export * from './addBeneficiary';
+export * from './claimCollateral';
+export * from './depositCollateral';
+export * from './depositMonthly';
+export * from './enableClaiming';
+export * from './exit';
+export * from './initialize';
+export * from './punish';
+export * from './withdraw';

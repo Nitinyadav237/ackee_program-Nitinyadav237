@@ -1,1 +1,1 @@
-export * from './fundsCycle-exports.ts'
+export * from './fundsCycle-exports'
